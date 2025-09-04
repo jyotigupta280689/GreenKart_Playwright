@@ -1,7 +1,9 @@
+import pytest
 from playwright.sync_api import expect
 from pytest_bdd import given,when,then, scenarios,parsers
 from tests.pages.homepage import HomePage
 from tests.step_defs.test_common_steps import snapshot_element
+
 
 scenarios("../features/homepage_smoke.feature")
 

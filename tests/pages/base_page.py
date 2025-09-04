@@ -11,7 +11,7 @@ class BasePage:
 
     def find(self, name) -> Locator:
         locator = get_locators(name)
-        return self.page.locator(locator)
+        return self.page.locator(locator).first
 
     def get_value(self, name) -> Optional[str]:
         locator = get_locators(name)
@@ -19,7 +19,7 @@ class BasePage:
 
     def click_element(self, name):
         locator = get_locators(name)
-        self.page.locator(locator).click()
+        self.page.locator(locator).first.click(timeout=5000)
 
     def set(self, name, value):
         locator = get_locators(name)
@@ -27,21 +27,17 @@ class BasePage:
         ele.fill(value)
 
     def is_element_clickable(self, name, locator=False) -> bool:
-        if locator:
-            is_clickable = (name.is_visible(timeout=5000) and
-                            name.is_enabled(timeout=5000))
-        else:
-            locator = get_locators(name)
-            is_clickable = (self.page.locator(locator).is_visible(timeout=5000) and
-                            self.page.locator(locator).is_enabled(timeout=5000))
-        return is_clickable
+        ele = name if locator else self.find(name)
+        try:
+            ele.click(timeout=2000, trial=True) # checks clickability without actually clicking
+            return True
+        except:
+            return False
+
 
     def is_element_editable(self, name, locator=False) -> bool:
         # check for non-editable elements.to make sure they are not editable by mistake
-        if not locator:
-            element = self.find(name)
-        else:
-            element = name
+        element = name if locator else self.find(name)
 
         """Return True if element is editable, else False."""
         contenteditable = element.get_attribute("contenteditable")
@@ -49,15 +45,11 @@ class BasePage:
         tag = element.evaluate("el => el.tagName.toLowerCase()")
 
         # editable if <input>, <textarea>, <select>
-        if tag in ["input", "textarea", "select"]:
+        if tag in ["input", "textarea"]:
             return True
 
-        # editable if contenteditable="true"
-        if contenteditable and contenteditable.lower() != "false":
-            return True
-
-        # editable if aria-readonly is not true
-        if aria_readonly and aria_readonly.lower() == "false":
+        # editable if contenteditable="true" or aria_readonly="true" or both are true
+        if (contenteditable and contenteditable.lower() != "false") or (aria_readonly and aria_readonly.lower() == "false"):
             return True
 
         return False

@@ -18,8 +18,9 @@ class HomePage(BasePage):
 
     def click_quantity_selector(self, name, selector, num):
         locator = f"xpath=//h4[contains(text(),'{name}')]/following-sibling::div[@class='stepper-input']/a[@class='{selector}']"
-        for _ in range(int(num)):
-            self.page.locator(locator).click()
+        self.page.locator(locator).click(click_count=int(num))
+        # for _ in range(int(num)):
+        #     self.page.locator(locator).click()
 
     def get_quantity(self, name):
         x_path = f"xpath=//h4[contains(text(),'{name}')]/following-sibling::div[@class='stepper-input']/input[@class='quantity']"
@@ -38,11 +39,17 @@ class HomePage(BasePage):
 
     def cart_items(self):
         items = self.find('Cart items')
-        children = items.locator("xpath=.//*").all()
-        return childrens
+        # gives direct children
+        children = items.locator("xpath=./*").all()
+
+        # gives all children
+        # children = items.locator("xpath=.//*").all()
+        return children
 
     def is_item_present_in_cart(self):
-        children = self.cart_items()
+        # children = self.cart_items()
+        items = self.find('Cart items')
+        children = items.locator("xpath=.//*").all()
 
         for elem in children:
             if elem.get_attribute('class') == 'product-name':
@@ -80,12 +87,24 @@ class HomePage(BasePage):
                 products.nth(i).locator(".quantity").fill(value)
                 products.nth(i).locator(selector_or_locator="button",has_text="ADD TO CART").click()
 
+    def remove_product_items(self, names) -> bool:
+        items = self.cart_items()
 
+        for item in items:
+            for ele in item.all():
+                name = ele.locator(".product-name").inner_text()
+                if name in names:
+                    ele.locator(".product-remove").click()
+                    names.remove(name)
 
+        if len(names) == 0:
+            return True
+        return False
 
+    def checkout_items(self):
+        items = self.page.locator(".cartTable tbody tr").all()
+        return items
 
-
-
-
-
-
+    def checkout_info(self):
+        items = self.page.locator(".products div").all()
+        return items

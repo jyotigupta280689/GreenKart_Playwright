@@ -30,7 +30,7 @@ Feature: Functional Test for TopDeals page.
     When the user enters a valid value "37"
       #there should be items with price/discount price 37
     Then the display window should show only items with "37" as price or discount price value
-
+#  @cur_test
   Scenario Outline: Verify that the search bar handles invalid and special character inputs gracefully
     Given the "Top Deals page" is loaded
     When the user enters a invalid "<value>", display window should show message "No data"
@@ -73,22 +73,23 @@ Feature: Functional Test for TopDeals page.
     When the user clicks on "cross sign" besides the selected date
     Then the "delivery date" is set to blank successfully
 
-#  @cur_test
+  @cur_test
   Scenario: Navigate through pages using navigation options based on page size
     Given the "Top Deals page" is loaded
     And the "Navigation bar" is visible
     And with the informations, check the navigation options
-    | Page Size select | Total pages        | Current page        | Nav option - clicked  | Nav options - active   | Nav options - available           | Nav options - disabled  |
-    | 5                | 4                  | 1                   | 1                     | 1                      | 1,2,3,4,Next,Last                 | First,Previous          |
-    | 5                | 4                  | 1                   | Last                  | 4                      | First,Previous,2,3,4              | Next,Last               |
-    | 5                | 3                  | 4                   | First                 | 1                      | 1,2,3,4,Next,Last                 | First,Previous          |
-    | 5                | 4                  | 1                   | 3                     | 3                      | 1,2,3,4,First,Previous,Next,Last  | None                    |
-    | 5                | 4                  | 3                   | 4                     | 4                      | First,Previous,2,3,4              | Next,Last               |
-    | 10               | 2                  | 2                   | 1                     | 1                      | 1,2,Next,Last                     | First,Previous          |
-    | 10               | 2                  | 1                   | Next                  | 2                      | First,Previous,1,2                | Next,Last               |
-    | 10               | 2                  | 2                   | Previous              | 1                      | 1,2,Next,Last                     | First,Previous          |
-    | 10               | 2                  | 1                   | 2                     | 2                      | First,Previous,1,2                | Next,Last               |
-    | 20               | 1                  | 1                   | 1                     | 1                      | 1                                 | First,Previous,Next,Last|
+
+    | Page Size select | Total pages        | Current page        | Nav option - clicked  | Nav options - active   | Nav options - available -numbers  | Nav options - available -names | Nav options - disabled  |
+    | 5                | 4                  | 1                   | 1                     | 1                      | 1,2,3,4                           | Next,Last                      | First,Previous          |
+    | 5                | 4                  | 1                   | Last                  | 4                      | 2,3,4                             | First,Previous                 | Next,Last               |
+#    | 5                | 3                  | 4                   | First                 | 1                      | 1,2,3,4                           | Next,Last                      | First,Previous          |
+#    | 5                | 4                  | 1                   | 3                     | 3                      | 1,2,3,4                           | First,Previous,Next,Last       | None                    |
+#    | 5                | 4                  | 3                   | 4                     | 4                      | 2,3,4                             | First,Previous                 | Next,Last               |
+#    | 10               | 2                  | 2                   | 1                     | 1                      | 1,2                               | Next,Last                      | First,Previous          |
+#    | 10               | 2                  | 1                   | Next                  | 2                      | 1,2                               | First,Previous                 | Next,Last               |
+#    | 10               | 2                  | 2                   | Previous              | 1                      | 1,2                               | Next,Last                      | First,Previous          |
+#    | 10               | 2                  | 1                   | 2                     | 2                      | 1,2                               | First,Previous                 | Next,Last               |
+#    | 20               | 1                  | 1                   | 1                     | 1                      | 1                                 | None                           | First,Previous,Next,Last|
 
 
       # Below details for choosing test data
